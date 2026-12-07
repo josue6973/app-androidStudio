@@ -1,8 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">My Application</string>
-    <string name="saldo">$0.00</string>
-    <string name="ingresos">Ingresos: $0.00</string>
-    <string name="gastos">Gastos: $0.00</string>
-    <string name="agregar_movimiento">Agregar Movimiento</string>
-    <string name="historial_de_movimientos">Historial de Movimientos</string>
+    <string name="app_name">Saldo Real</string>
+    <string name="saldo_real_libre">Saldo Real Libre (para gastar/ahorrar)</string>
+    <string name="monto_cero">$0.00</string>
+    <string name="total_ingresos">Ingresos: %1$s</string>
+    <string name="total_gastos_fijos">Gastos fijos: %1$s</string>
+    <string name="total_gastos_variables">Gastos variables: %1$s</string>
+    <string name="total_ingresos_cero">Ingresos: $0.00</string>
+    <string name="total_gastos_fijos_cero">Gastos fijos: $0.00</string>
+    <string name="total_gastos_variables_cero">Gastos variables: $0.00</string>
+
+    <string name="gastos_fijos_mensuales">Gastos fijos mensuales</string>
+    <string name="concepto_fijo_hint">Ej. Luz, renta, gasolina</string>
+    <string name="monto_hint">Monto ($)</string>
+    <string name="agregar_fijo">+ Fijo</string>
+    <string name="sin_gastos_fijos">Sin gastos fijos registrados.</string>
+    <string name="gasto_fijo_item">• %1$s: -%2$s / mes</string>
+
+    <string name="registrar_movimiento_diario">Registrar movimiento diario</string>
+    <string name="concepto_hint">Concepto (ej. sueldo, despensa)</string>
+    <string name="tipo_movimiento_prompt">Tipo de movimiento</string>
+    <string name="agregar_movimiento">Agregar movimiento</string>
+
+    <string name="historial_de_movimientos">Historial de movimientos</string>
+    <string name="sin_movimientos">Todavía no hay movimientos registrados.</string>
+    <string name="historial_descripcion">%1$s\n%2$s • %3$s</string>
+    <string name="monto_positivo">+%1$s</string>
+    <string name="monto_negativo">-%1$s</string>
+    <string name="tipo_ingreso">Ingreso</string>
+    <string name="tipo_gasto_variable">Gasto variable</string>
+    <string name="tipo_gasto_fijo">Gasto fijo</string>
+
+    <string name="error_concepto_vacio">Ingresa un concepto</string>
+    <string name="error_concepto_largo">El concepto es demasiado largo</string>
+    <string name="error_guardar_movimiento">No se pudo guardar el movimiento</string>
+    <string name="error_eliminar_movimiento">No se pudo eliminar el movimiento</string>
+
+    <string name="eliminar_simbolo">✕</string>
+    <string name="eliminar_movimiento_descripcion">Eliminar movimiento %1$s</string>
+    <string name="eliminar_movimiento_titulo">Eliminar movimiento</string>
+    <string name="eliminar_movimiento_mensaje">¿Eliminar “%1$s” por %2$s?</string>
+    <string name="movimiento_eliminado">Movimiento eliminado</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="cancelar">Cancelar</string>
 </resources>

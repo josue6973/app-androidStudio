@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:background="#F4F6F8">
+    android:background="?attr/colorSurfaceVariant"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,154 +11,194 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- 1. DASHBOARD DE SALDO REAL -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@android:color/white"
-            android:padding="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="?attr/colorSurface"
             android:elevation="3dp"
-            android:layout_marginBottom="16dp">
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Saldo Real Libre (Para gastar/ahorrar)"
-                android:textSize="12sp"
-                android:textColor="#666666" />
+                android:text="@string/saldo_real_libre"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/tvSaldoDisponible"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="$0.00"
+                android:layout_marginBottom="8dp"
+                android:text="@string/monto_cero"
+                android:textColor="@color/ingreso"
                 android:textSize="30sp"
-                android:textStyle="bold"
-                android:textColor="#2E7D32"
-                android:layout_marginBottom="8dp" />
+                android:textStyle="bold" />
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvTotalIngresos"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:text="@string/total_ingresos_cero"
+                android:textColor="@color/ingreso"
+                android:textSize="13sp" />
 
-                <TextView
-                    android:id="@+id/tvTotalIngresos"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Ingresos: $0.00"
-                    android:textColor="#2E7D32"
-                    android:textSize="13sp" />
+            <TextView
+                android:id="@+id/tvTotalGastosFijos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/total_gastos_fijos_cero"
+                android:textColor="@color/gasto"
+                android:textSize="13sp" />
 
-                <TextView
-                    android:id="@+id/tvTotalGastosFijos"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Fijos Mes: $0.00"
-                    android:textColor="#C62828"
-                    android:textSize="13sp" />
-            </LinearLayout>
+            <TextView
+                android:id="@+id/tvTotalGastosVariables"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/total_gastos_variables_cero"
+                android:textColor="@color/gasto"
+                android:textSize="13sp" />
         </LinearLayout>
 
-        <!-- 2. SECCIÓN: GASTOS FIJOS DEL MES -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Gastos Fijos Mensuales (Luz, Renta, Gasolina)"
+            android:layout_marginBottom="8dp"
+            android:text="@string/gastos_fijos_mensuales"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="15sp"
-            android:textStyle="bold"
-            android:textColor="#333333"
-            android:layout_marginBottom="8dp" />
+            android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="12dp">
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal">
 
             <EditText
                 android:id="@+id/etConceptoFijo"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
-                android:hint="Ej. Luz, Gasolina"
-                android:textSize="14sp"
+                android:hint="@string/concepto_fijo_hint"
+                android:importantForAutofill="no"
                 android:inputType="textCapSentences"
-                android:minHeight="48dp" />
+                android:maxLength="80"
+                android:minHeight="48dp"
+                android:textSize="14sp" />
 
             <EditText
                 android:id="@+id/etMontoFijo"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:hint="Monto ($)"
-                android:textSize="14sp"
+                android:hint="@string/monto_hint"
+                android:importantForAutofill="no"
                 android:inputType="numberDecimal"
-                android:minHeight="48dp" />
+                android:maxLength="12"
+                android:minHeight="48dp"
+                android:textSize="14sp" />
 
             <Button
                 android:id="@+id/btnAgregarFijo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="+ Fijo"
-                android:textSize="12sp"
-                android:minHeight="48dp" />
+                android:minHeight="48dp"
+                android:text="@string/agregar_fijo"
+                android:textSize="12sp" />
         </LinearLayout>
 
-        <!-- Container dinámico para mostrar los gastos fijos añadidos -->
+        <TextView
+            android:id="@+id/tvGastosFijosVacio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:padding="8dp"
+            android:text="@string/sin_gastos_fijos"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="14sp" />
+
         <LinearLayout
             android:id="@+id/containerGastosFijos"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="20dp"
+            android:orientation="vertical" />
 
-        <!-- 3. FORMULARIO MOVIMIENTOS DIARIOS -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Registrar Movimiento Diario"
+            android:layout_marginBottom="8dp"
+            android:text="@string/registrar_movimiento_diario"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="15sp"
-            android:textStyle="bold"
-            android:textColor="#333333"
-            android:layout_marginBottom="8dp" />
+            android:textStyle="bold" />
 
         <EditText
             android:id="@+id/etConcepto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Concepto (ej. Sueldo, Despensa)"
-            android:textSize="14sp"
-            android:inputType="textCapSentences"
             android:layout_marginBottom="8dp"
-            android:minHeight="48dp" />
+            android:hint="@string/concepto_hint"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences"
+            android:maxLength="80"
+            android:minHeight="48dp"
+            android:textSize="14sp" />
 
         <EditText
             android:id="@+id/etMonto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Monto ($)"
-            android:textSize="14sp"
-            android:inputType="numberDecimal"
             android:layout_marginBottom="8dp"
-            android:minHeight="48dp" />
+            android:hint="@string/monto_hint"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal"
+            android:maxLength="12"
+            android:minHeight="48dp"
+            android:textSize="14sp" />
 
         <Spinner
             android:id="@+id/spTipoMovimiento"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:minHeight="48dp" />
+            android:minHeight="48dp"
+            android:prompt="@string/tipo_movimiento_prompt" />
 
         <Button
             android:id="@+id/btnAgregar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Agregar Movimiento"
-            android:minHeight="48dp" />
+            android:layout_marginBottom="24dp"
+            android:minHeight="48dp"
+            android:text="@string/agregar_movimiento" />
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="@string/historial_de_movimientos"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvHistorialVacio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="@string/sin_movimientos"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/containerHistorial"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/colorSurface"
+            android:orientation="vertical" />
     </LinearLayout>
 </ScrollView>
