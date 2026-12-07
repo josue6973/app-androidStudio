@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">My Application</string>
+    <string name="saldo">$0.00</string>
+    <string name="ingresos">Ingresos: $0.00</string>
+    <string name="gastos">Gastos: $0.00</string>
+    <string name="agregar_movimiento">Agregar Movimiento</string>
+    <string name="historial_de_movimientos">Historial de Movimientos</string>
+</resources>
